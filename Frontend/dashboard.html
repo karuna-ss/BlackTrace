@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackTrace HIDS - Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Animated Background -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        
+        <!-- Top Status Bar -->
+        <header class="status-bar">
+            <div class="status-left">
+                <div class="logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">BLACKTRACE</span>
+                </div>
+                <div class="system-status" id="systemStatus">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">MONITORING</span>
+                </div>
+            </div>
+            <div class="status-right">
+                <div class="demo-badge" id="demoMode" style="display: none;">
+                    <span>🎮 DEMO MODE</span>
+                </div>
+                <div class="time-display" id="currentTime"></div>
+                <div class="connection-status" id="connectionStatus">
+                    <span class="pulse-dot"></span>
+                    <span>LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Panel: Threat Meter + IP Activity -->
+            <aside class="left-panel">
+                <!-- Threat Level Gauge -->
+                <div class="panel threat-meter-panel">
+                    <h3 class="panel-title">THREAT LEVEL</h3>
+                    <div class="threat-gauge-container">
+                        <svg class="threat-gauge" viewBox="0 0 200 120">
+                            <defs>
+                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#ffd700;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ff3366;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1a1a2e" stroke-width="20" stroke-linecap="round"/>
+                            <path class="gauge-fill" id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="20" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            <circle class="gauge-center" cx="100" cy="100" r="5" fill="#00ff88"/>
+                        </svg>
+                        <div class="threat-level-text" id="threatLevelText">SAFE</div>
+                        <div class="threat-score" id="threatScore">0.00</div>
+                    </div>
+                </div>
+
+                <!-- IP Activity Table -->
+                <div class="panel ip-activity-panel">
+                    <h3 class="panel-title">DETECTED IPs</h3>
+                    <div class="ip-table-container">
+                        <table class="ip-table">
+                            <thead>
+                                <tr>
+                                    <th>IP ADDRESS</th>
+                                    <th>THREAT</th>
+                                    <th>SCORE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ipTableBody">
+                                <tr class="no-data">
+                                    <td colspan="3">Awaiting data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Main Trend Graph -->
+            <section class="center-panel">
+                <div class="panel chart-panel">
+                    <div class="chart-header">
+                        <h3 class="panel-title">INTRUSION ACTIVITY TREND</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-range="1m">1M</button>
+                            <button class="chart-btn" data-range="5m">5M</button>
+                            <button class="chart-btn" data-range="15m">15M</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Live Feed -->
+            <aside class="right-panel">
+                <div class="panel feed-panel">
+                    <h3 class="panel-title">LIVE INTRUSION FEED</h3>
+                    <div class="feed-container" id="feedContainer">
+                        <div class="feed-item feed-placeholder">
+                            <span class="feed-time">--:--:--</span>
+                            <span class="feed-separator">|</span>
+                            <span class="feed-content">Monitoring network traffic...</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom Stats Bar -->
+        <footer class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">TOTAL PACKETS</span>
+                <span class="stat-value" id="totalPackets">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">ANOMALIES</span>
+                <span class="stat-value anomaly" id="totalAnomalies">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">LAST UPDATE</span>
+                <span class="stat-value" id="lastUpdate">--:--:--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">UPTIME</span>
+                <span class="stat-value" id="uptime">00:00:00</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

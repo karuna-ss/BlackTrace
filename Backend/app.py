@@ -6,6 +6,7 @@ from typing import Literal, Optional
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 import Intrusion.sliding_window.feature_extraction as fex
@@ -96,6 +97,16 @@ class FeaturesRequest(BaseModel):
 
 
 app = FastAPI(title=APP_NAME, version="1.0.0")
+
+# Enable CORS for frontend integration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # In production, specify exact origins
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 model = load_model()
 
 

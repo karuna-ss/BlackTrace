@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Test - BlackTrace HIDS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #00ff88;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .test-section {
+            background: #1a1a2e;
+            border: 1px solid #2a2a3e;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section h2 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        .status.success {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+        
+        .status.error {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+        }
+        
+        .status.pending {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+        
+        button {
+            background: #00ff88;
+            color: #0a0a0f;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #00d470;
+            transform: translateY(-2px);
+        }
+        
+        button.secondary {
+            background: #00d4ff;
+        }
+        
+        button.secondary:hover {
+            background: #00b8e6;
+        }
+        
+        pre {
+            background: #12121a;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .link-box {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .link-box a {
+            color: #00d4ff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .link-box a:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .info {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ BlackTrace HIDS Dashboard Test</h1>
+        
+        <div class="test-section">
+            <h2>1. Backend API Status</h2>
+            <div id="backendStatus" class="status pending">Testing...</div>
+            <button onclick="testBackend()">Test Backend Connection</button>
+            <pre id="backendResponse">Click "Test Backend Connection" to check API status</pre>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Dashboard Access</h2>
+            <div class="info">
+                The dashboard is running in DEMO MODE by default, which generates simulated data for testing.
+            </div>
+            <div class="link-box">
+                <a href="dashboard.html" target="_blank">Open Dashboard</a>
+                <a href="index.html" target="_blank">Open Landing Page</a>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. API Endpoints</h2>
+            <div class="link-box">
+                <a href="http://localhost:8000/health" target="_blank">Health Check</a>
+                <a href="http://localhost:8000/docs" target="_blank">API Documentation</a>
+                <a href="http://localhost:8000/inference/latest" target="_blank">Latest Inference</a>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. Test Inference</h2>
+            <button onclick="testInference()">Send Test Data</button>
+            <button class="secondary" onclick="testMultipleInferences()">Send 5 Test Requests</button>
+            <pre id="inferenceResponse">Click "Send Test Data" to test the inference endpoint</pre>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. Quick Start Commands</h2>
+            <div class="info">
+                <strong>Backend:</strong> Double-click <code>start-backend.bat</code> or run:<br>
+                <code>cd Backend && uvicorn app:app --host 0.0.0.0 --port 8000 --reload</code>
+            </div>
+            <div class="info">
+                <strong>Frontend:</strong> Double-click <code>start-dashboard.bat</code> or run:<br>
+                <code>cd Frontend && python -m http.server 3000</code>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>6. Demo Mode</h2>
+            <div class="info">
+                The dashboard is currently set to DEMO MODE. This means it will generate simulated intrusion data automatically, even without a backend connection. This is perfect for testing the UI and animations.
+                <br><br>
+                To disable demo mode and use real backend data, edit <code>Frontend/js/dashboard.js</code> and set:
+                <br>
+                <code>DEMO_MODE: false</code>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function testBackend() {
+            const statusEl = document.getElementById('backendStatus');
+            const responseEl = document.getElementById('backendResponse');
+            
+            statusEl.className = 'status pending';
+            statusEl.textContent = 'Testing...';
+            responseEl.textContent = 'Connecting to backend...';
+            
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                const data = await response.json();
+                
+                statusEl.className = 'status success';
+                statusEl.textContent = '✓ Backend is running!';
+                responseEl.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.textContent = '✗ Backend not accessible';
+                responseEl.textContent = `Error: ${error.message}\n\nMake sure the backend is running:\ncd Backend\nuvicorn app:app --host 0.0.0.0 --port 8000 --reload`;
+            }
+        }
+        
+        async function testInference() {
+            const responseEl = document.getElementById('inferenceResponse');
+            responseEl.textContent = 'Sending test data...';
+            
+            const testData = {
+                packet_per_sec: 150.5,
+                syn_ratio: 0.75,
+                avg_size: 512.3,
+                unique_ips: 25,
+                unique_ports: 10,
+                potential_attacker: "192.168.1.100"
+            };
+            
+            try {
+                const response = await fetch('http://localhost:8000/inference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const data = await response.json();
+                responseEl.textContent = 'Request:\n' + JSON.stringify(testData, null, 2) + '\n\nResponse:\n' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseEl.textContent = `Error: ${error.message}\n\nMake sure the backend is running.`;
+            }
+        }
+        
+        async function testMultipleInferences() {
+            const responseEl = document.getElementById('inferenceResponse');
+            responseEl.textContent = 'Sending 5 test requests...\n\n';
+            
+            for (let i = 0; i < 5; i++) {
+                const testData = {
+                    packet_per_sec: Math.random() * 200,
+                    syn_ratio: Math.random(),
+                    avg_size: Math.random() * 1000,
+                    unique_ips: Math.floor(Math.random() * 50),
+                    unique_ports: Math.floor(Math.random() * 20),
+                    potential_attacker: `192.168.1.${Math.floor(Math.random() * 255)}`
+                };
+                
+                try {
+                    const response = await fetch('http://localhost:8000/inference', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(testData)
+                    });
+                    
+                    const data = await response.json();
+                    responseEl.textContent += `Request ${i + 1}:\n${JSON.stringify(data, null, 2)}\n\n`;
+                } catch (error) {
+                    responseEl.textContent += `Request ${i + 1} failed: ${error.message}\n\n`;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            responseEl.textContent += 'All requests completed! Check the dashboard to see the updates.';
+        }
+        
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            setTimeout(testBackend, 500);
+        });
+    </script>
+</body>
+</html>

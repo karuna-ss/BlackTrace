@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Intelligent Defense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Base Critical CSS here to prevent flicker */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #F4D58D;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION (Sticky, Dual-Canvas Scrollytelling) -->
+    <section class="hero-scroll-container">
+        <div class="hero-sticky-frame">
+            <!-- Ambient blurred background canvas -->
+            <canvas id="ambient-canvas"></canvas>
+            <!-- Foreground sharp canvas -->
+            <canvas id="hacker-canvas"></canvas>
+
+            <div class="hero-overlay-content">
+                <h1 class="hero-title">INTELLIGENT DEFENSE.<br>ZERO BLIND SPOTS</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT BELOW THE FOLD -->
+    <main class="main-content" id="main">
+
+        <!-- P1: Product Intro -->
+        <section class="section product-intro">
+            <div class="container text-center">
+                <h2 class="section-title">INTELLIGENT DEFENSE.<br>ZERO BLIND SPOTS</h2>
+                <div class="intro-desc-wrapper">
+                    <p class="intro-desc">
+                        Our Host Intrusion Detection System uses real time monitoring, anomaly detection, and
+                        intelligent threat analysis to secure endpoints with zero blind spots. Built for speed,
+                        accuracy, and clarity, it empowers security teams to detect, respond, and adapt faster than
+                        ever.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- P2: "Best of SentinelWatch" Carousel -->
+        <section class="section carousel-section">
+            <div class="carousel-header container">
+                <h2 class="section-title">BEST OF BLACKTRACE</h2>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-track">
+                    <!-- Cards -->
+                    <div class="carousel-card">
+                        <h3 class="card-title">Real Time Monitoring</h3>
+                        <p class="card-desc">Continuous endpoint surveillance to catch anomalies immediately without
+                            draining system resources.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <h3 class="card-title">Process Visibility</h3>
+                        <p class="card-desc">Deep inspection into running processes, tracing behaviors down to the
+                            system call level.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <h3 class="card-title">Threat Intelligence</h3>
+                        <p class="card-desc">Proactive global threat intelligence to adapt your defenses against novel
+                            attack vectors.</p>
+                    </div>
+                    <div class="carousel-card">
+                        <h3 class="card-title">Behavioral Analytics</h3>
+                        <p class="card-desc">AI powered models analyze baseline behaviors to isolate deviations and
+                            suspicious actions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Text Section -->
+        <section class="section text-section">
+            <div class="container text-section-grid">
+                <div class="text-block-left">
+                    <h2 class="section-title">UNYIELDING<br>SECURITY</h2>
+                </div>
+                <div class="text-block-right">
+                    <p class="text-paragraph">
+                        Our intelligent models are continuously trained on global threat data, providing unmatched
+                        foresight into the evolving cyber landscape. Antigravity doesn't just react to breaches—it
+                        anticipates and neutralizes them before they ever reach your critical systems.
+                    </p>
+                    <p class="text-paragraph">
+                        Seamlessly integrated across multi-cloud and on-premise infrastructure, it scales with your
+                        organization while maintaining a nearly invisible footprint on system resources.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- P3: Featured Banner (Cinematic) -->
+        <section class="section cinematic-banner">
+            <div class="cinematic-image">
+                <!-- Fallback gradient if high-res image isn't loaded -->
+                <div class="cinematic-overlay"></div>
+            </div>
+            <div class="cinematic-content">
+                <h2 class="cinematic-title">STEP INTO COMPLETE VISIBILITY</h2>
+            </div>
+        </section>
+
+        <!-- P4: The Essentials -->
+        <section class="section essentials-section">
+            <div class="container">
+                <h2 class="section-title text-center">THE ESSENTIALS</h2>
+                <div class="essentials-grid">
+                    <div class="essential-card banner-monitoring">
+                        <div class="essential-content">
+                            <h3 class="essential-title">Monitoring</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="essential-card banner-detection">
+                        <div class="essential-content">
+                            <h3 class="essential-title">Detection</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="essential-card banner-response">
+                        <div class="essential-content">
+                            <h3 class="essential-title">Response</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Overview -->
+        <section class="section project-overview">
+            <div class="container text-center">
+                <button class="lets-begin-btn" onclick="window.location.href='dashboard.html'">Let's Begin</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <h3>ANTIGRAVITY</h3>
+                <p>Host Intrusion Detection System</p>
+                <div class="social-icons">
+                    <span>X</span> <span>IN</span> <span>GH</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Features</h4>
+                <ul>
+                    <li><a href="#">Behavioral Engine</a></li>
+                    <li><a href="#">Syscall Tracing</a></li>
+                    <li><a href="#">Zero Trust Config</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Knowledge Base</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Team</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Antigravity Security. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <!-- GSAP Core & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Application Logic -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
